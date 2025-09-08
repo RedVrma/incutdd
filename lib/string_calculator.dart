@@ -7,8 +7,15 @@ class StringCalculator {
 
     if (numbers.startsWith('//')) {
       List<String> parts = numbers.split('\n');
-      String delimiter = parts[0].substring(2);
-      String numbersPart = parts[1];
+      String delimiterLine = parts[0];
+      String numbersPart = parts.sublist(1).join('\n');
+      String delimiter;
+
+      if (delimiterLine.startsWith('//[')) {
+        delimiter = delimiterLine.substring(3, delimiterLine.length - 1);
+      } else {
+        delimiter = delimiterLine.substring(2);
+      }
 
       numbersList = numbersPart.split(delimiter);
     } else {

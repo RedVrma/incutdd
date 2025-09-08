@@ -60,5 +60,11 @@ void main() {
         expect(calculator.add('2,1001'), 2);
       });
 
+      test('should support delimiters of any length', () {
+        expect(calculator.add('//[***]\n1***2***3'), 6);
+      });
+
+
+
   });
 }
