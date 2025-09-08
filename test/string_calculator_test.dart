@@ -24,5 +24,9 @@ void main() {
         expect(calculator.add('1,2'), 3);
       });
 
+      test('should return the sum of multiple numbers', (){
+        expect(calculator.add('1,2,3,4,5'), 15);
+      });
+
   });
 }
