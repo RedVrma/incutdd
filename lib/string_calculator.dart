@@ -12,7 +12,9 @@ class StringCalculator {
 
       // Use a regular expression to find all delimiters within brackets.
       final RegExp multiDelimRegExp = RegExp(r'\[(.*?)\]');
-      final Iterable<Match> matches = multiDelimRegExp.allMatches(delimiterLine);
+      final Iterable<Match> matches = multiDelimRegExp.allMatches(
+        delimiterLine,
+      );
 
       List<String> delimiters = [];
       if (matches.isNotEmpty) {
@@ -27,7 +29,6 @@ class StringCalculator {
       // Create a single regex pattern by joining all delimiters with '|'
       final RegExp splitRegex = RegExp(delimiters.join('|'));
       numbersList = numbersPart.split(splitRegex);
-
     } else {
       numbersList = numbers.replaceAll('\n', ',').split(',');
     }
@@ -41,7 +42,7 @@ class StringCalculator {
 
         if (parsedNumber < 0) {
           negativeNumbers.add(parsedNumber);
-        }else if (parsedNumber <= 1000) {
+        } else if (parsedNumber <= 1000) {
           sum += parsedNumber;
         }
       }
