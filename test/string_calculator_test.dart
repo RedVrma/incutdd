@@ -25,8 +25,35 @@ void main() {
         expect(calculator.add('1\n2,3'), 6);
       });
 
-    test('should handle different delimiters', () {
-      expect(calculator.add("//;\n1;2;5;7"), 15);
-    });
+      test('should handle different delimiters', () {
+        expect(calculator.add("//;\n1;2;5;7"), 15);
+        expect(calculator.add('//|\n1|2|3'), 6);
+      });
+
+      test('should handle multiple delimiters', () {
+        expect(calculator.add("//;#&^&\n1;#&^&2;#&^&5;#&^&7"), 15);
+      });
+
+      test('should throw an exception for a single negative number', () {
+        expect(
+              () => calculator.add('-1'),
+          throwsA(isA<ArgumentError>().having(
+                (e) => e.message,
+            'message',
+            'negatives not allowed - [-1]',
+          )),
+        );
+      });
+
+      test('should throw an exception listing all negative numbers', () {
+        expect(
+              () => calculator.add('2,-4,3,-5'),
+          throwsA(isA<ArgumentError>().having(
+                (e) => e.message,
+            'message',
+            'negatives not allowed - [-4, -5]',
+          )),
+        );
+      });
   });
 }

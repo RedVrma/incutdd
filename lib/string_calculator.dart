@@ -16,9 +16,24 @@ class StringCalculator {
     }
 
     int sum = 0;
+    List<int> negativeNumbers = [];
+
     for (String number in numbersList) {
-      sum += int.parse(number);
+      if (number.isNotEmpty) {
+        int parsedNumber = int.parse(number);
+
+        if (parsedNumber < 0) {
+          negativeNumbers.add(parsedNumber);
+        } else {
+          sum += parsedNumber;
+        }
+      }
     }
+
+    if (negativeNumbers.isNotEmpty) {
+      throw ArgumentError('negatives not allowed - $negativeNumbers');
+    }
+
     return sum;
   }
 }
