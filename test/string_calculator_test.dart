@@ -20,5 +20,9 @@ void main() {
         expect(calculator.add('4'), 4);
       });
 
+      test('should return the sum of two numbers', (){
+        expect(calculator.add('1,2'), 3);
+      });
+
   });
 }
