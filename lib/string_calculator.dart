@@ -9,15 +9,25 @@ class StringCalculator {
       List<String> parts = numbers.split('\n');
       String delimiterLine = parts[0];
       String numbersPart = parts.sublist(1).join('\n');
-      String delimiter;
 
-      if (delimiterLine.startsWith('//[')) {
-        delimiter = delimiterLine.substring(3, delimiterLine.length - 1);
+      // Use a regular expression to find all delimiters within brackets.
+      final RegExp multiDelimRegExp = RegExp(r'\[(.*?)\]');
+      final Iterable<Match> matches = multiDelimRegExp.allMatches(delimiterLine);
+
+      List<String> delimiters = [];
+      if (matches.isNotEmpty) {
+        // If we find bracketed delimiters, extract them.
+        for (final match in matches) {
+          delimiters.add(RegExp.escape(match.group(1)!));
+        }
       } else {
-        delimiter = delimiterLine.substring(2);
+        delimiters.add(RegExp.escape(delimiterLine.substring(2)));
       }
 
-      numbersList = numbersPart.split(delimiter);
+      // Create a single regex pattern by joining all delimiters with '|'
+      final RegExp splitRegex = RegExp(delimiters.join('|'));
+      numbersList = numbersPart.split(splitRegex);
+
     } else {
       numbersList = numbers.replaceAll('\n', ',').split(',');
     }
