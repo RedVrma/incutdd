@@ -24,7 +24,7 @@ class StringCalculator {
 
         if (parsedNumber < 0) {
           negativeNumbers.add(parsedNumber);
-        } else {
+        }else if (parsedNumber <= 1000) {
           sum += parsedNumber;
         }
       }

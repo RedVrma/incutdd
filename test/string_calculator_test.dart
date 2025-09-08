@@ -55,5 +55,10 @@ void main() {
           )),
         );
       });
+
+      test('should ignore numbers greater than 1000', () {
+        expect(calculator.add('2,1001'), 2);
+      });
+
   });
 }
