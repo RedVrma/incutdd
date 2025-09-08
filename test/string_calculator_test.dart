@@ -15,5 +15,10 @@ void main() {
       test('should return 0 for an empty string', (){
         expect(calculator.add(''), 0);
       });
+
+      test('should return 1 for a string with a single number', (){
+        expect(calculator.add('4'), 4);
+      });
+
   });
 }
